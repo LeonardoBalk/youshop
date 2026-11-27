@@ -76,7 +76,7 @@ export const demoBrands: Brand[] = [
 ];
 
 export const defaultPreferences: CreatorPreferences = {
-  niche: "Beleza e autocuidado",
+  niche: "Beleza",
   audience: "Pessoas interessadas em beleza, bem-estar e produtos de cuidado pessoal",
   format: "Reviews e demonstrações",
   maxPrice: 150,
