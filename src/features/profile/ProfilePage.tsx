@@ -34,9 +34,9 @@ export function ProfilePage() {
   return (
     <div className={styles.profilePage}>
       <section className={styles.section}>
-        <div className={styles.sectionTitle}><h2>Dados de identificação</h2><span>dados simulados</span></div>
+        <div className={styles.sectionTitle}><h2>Dados de identificação</h2></div>
         <div className={styles.readonlyGrid}>
-          <div className={styles.readonlyRow}><span>Nome</span><strong>Creator de demonstração</strong></div>
+          <div className={styles.readonlyRow}><span>Nome</span><strong>Creator</strong></div>
           <div className={styles.readonlyRow}><span>E-mail</span><strong>creator@exemplo.com</strong></div>
           <div className={styles.readonlyRow}><span>CPF válido</span><strong>••••••••</strong></div>
           <div className={styles.readonlyRow}><span>Status</span><strong className={styles.pending}>Pendente</strong></div>
@@ -57,7 +57,7 @@ export function ProfilePage() {
 
       <section className={styles.section}>
         <div className={styles.sectionTitle}>
-          <div><h2>Perfil para recomendações</h2><p>Informações opcionais usadas para personalizar a vitrine demonstrativa.</p></div>
+          <div><h2>Perfil para recomendações</h2><p>Informações opcionais usadas para personalizar suas recomendações.</p></div>
           <span className={styles.newFeature}>novo no conceito</span>
         </div>
         <div className={styles.formCard}>

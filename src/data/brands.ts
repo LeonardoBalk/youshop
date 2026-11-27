@@ -153,7 +153,7 @@ function evaluateRecommendation(product: Product, preferences: CreatorPreference
     audienceMatch && "interesses do público",
     descriptionMatch && "descrição do perfil",
     catalogHasFormat && formatMatch && "formato de conteúdo",
-    priceWithinLimit && "preço ilustrativo dentro da faixa",
+    priceWithinLimit && "preço dentro da faixa",
   ].filter((reason): reason is string => Boolean(reason));
 
   return {

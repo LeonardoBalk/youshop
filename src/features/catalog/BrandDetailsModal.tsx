@@ -48,7 +48,7 @@ export function BrandDetailsModal({
           <div className={styles.miniWordmark}><span>YOUSHOP</span><strong>creators</strong></div>
           <h2>Convite de afiliação</h2>
           <p><strong>{brand.company}</strong> está disponível para creators.</p>
-          <div className={styles.infoStrip}>Ganhe comissão divulgando produtos desta marca. As informações abaixo são demonstrativas.</div>
+          <div className={styles.infoStrip}>Ganhe comissão divulgando produtos desta marca.</div>
         </div>
         <div className={styles.modalGrid}>
           <div className={styles.brandPanel}>
@@ -96,7 +96,7 @@ export function BrandDetailsModal({
                     </button>
                     {isExpanded && (
                       <div className={styles.offerDetails}>
-                        <div><span>{product.priceIsSimulated ? "Preço ilustrativo" : "Preço"}</span><strong>{product.price === null ? "Consulte a oferta" : money(product.price)}</strong></div>
+                        <div><span>Preço</span><strong>{product.price === null ? "Consulte a oferta" : money(product.price)}</strong></div>
                         <div><span>Comissão</span><strong>{product.commissionRate}%</strong></div>
                         
                       </div>

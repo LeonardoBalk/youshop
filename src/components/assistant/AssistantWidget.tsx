@@ -147,7 +147,7 @@ function createResponse(prompt: string, product: Product | null, preferences: Re
     const describeProduct = (item: Product) => {
       const price = item.price === null
         ? "preço não informado"
-        : `${money(item.price)}${item.priceIsSimulated ? " (ilustrativo)" : ""}`;
+        : money(item.price);
       return `- **${item.name}** — ${price}; comissão de **${item.commissionRate}%**.`;
     };
     return {
@@ -160,7 +160,7 @@ function createResponse(prompt: string, product: Product | null, preferences: Re
   }
 
   if (query.includes("comiss")) {
-    if (!selected) return { text: "Não encontrei uma oferta compatível no catálogo demonstrativo para analisar a comissão." };
+    if (!selected) return { text: "Não encontrei uma oferta compatível no catálogo para analisar a comissão." };
     return { text: `${selected.name}: comissão informada de ${selected.commissionRate}%. O valor recebido por venda depende do preço e das condições vigentes na oferta.` };
   }
 
@@ -257,9 +257,9 @@ export function AssistantWidget() {
       if (response.ok && typeof result.text === "string") {
         text = result.text;
       } else if (response.status === 503) {
-        text = `${createResponse(trimmed, activeProduct, preferences).text}\n\nModo demonstrativo. Configure uma chave de IA no servidor para ativar respostas por IA.`;
+        text = createResponse(trimmed, activeProduct, preferences).text;
       } else if (response.status === 502) {
-        text = `${createResponse(trimmed, activeProduct, preferences).text}\n\nModo demonstrativo. A resposta da IA veio incompleta.`;
+        text = createResponse(trimmed, activeProduct, preferences).text;
       } else {
         text = result.error || "Não consegui responder agora. Tenta de novo em alguns instantes.";
       }
@@ -319,7 +319,7 @@ export function AssistantWidget() {
                         <span className={styles.mentionedProductInfo}>
                           <strong>{product.name}</strong>
                           <small>{product.brandName}</small>
-                          <span>{product.commissionRate}% de comissão{product.priceIsSimulated && product.price !== null ? ` · ${money(product.price)} ilustrativo` : ""}</span>
+                          <span>{product.commissionRate}% de comissão{product.price !== null ? ` · ${money(product.price)}` : ""}</span>
                         </span>
                         <span className={styles.mentionedProductAction}>Ver na vitrine <ArrowUpRight size={14} /></span>
                       </button>

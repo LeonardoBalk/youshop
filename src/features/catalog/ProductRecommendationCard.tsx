@@ -32,7 +32,7 @@ export function ProductRecommendationCard({
         <span className={styles.brandName}>{item.brand.company}</span>
         <span className={styles.priceRow}>
           <strong>Comissão de {item.commissionRate}%</strong>
-          <span>{item.price === null ? "Preço não informado" : `${item.priceIsSimulated ? "Preço ilustrativo" : "Preço"} ${money(item.price)}`}</span>
+          <span>{item.price === null ? "Preço não informado" : money(item.price)}</span>
         </span>
         <span className={styles.reason}>
           Compatível com {item.matchReason}.

@@ -66,7 +66,6 @@ export function Sidebar({ pathname }: { pathname: string }) {
           );
         })}
       </nav>
-      <div className={styles.sidebarFoot}>ambiente demonstrativo</div>
     </aside>
   );
 }
