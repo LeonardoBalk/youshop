@@ -1,0 +1,299 @@
+.catalogPage {
+  position: relative;
+  padding: 0 16px 40px;
+}
+
+.catalogHeading {
+  min-height: 67px;
+  padding: 14px 0 12px;
+  text-align: center;
+}
+
+.catalogHeading h2 {
+  color: #39495a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.catalogHeading p {
+  margin-top: 5px;
+  color: #9a9ea2;
+  font-size: 10px;
+}
+
+.searchRow {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.searchBox {
+  display: flex;
+  min-width: 0;
+  height: 38px;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #e3e5e7;
+  border-radius: 4px;
+  color: #77818a;
+}
+
+.searchBox:focus-within {
+  border-color: #9caeba;
+  box-shadow: 0 0 0 2px rgba(67, 100, 133, 0.08);
+}
+
+.searchBox input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #34475d;
+  font: inherit;
+  font-size: 12px;
+}
+
+.searchBox input::placeholder {
+  color: #7e8286;
+}
+
+.searchBox button,
+.filterTitle button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #737d86;
+  cursor: pointer;
+}
+
+.filterButton {
+  display: inline-flex;
+  min-width: 98px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid #e3e5e7;
+  border-radius: 4px;
+  background: #fff;
+  color: #37495d;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.filterButton:hover {
+  background: #f8f9fa;
+}
+
+.filterButton > span {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  font-size: 10px;
+}
+
+.filterPanel {
+  position: absolute;
+  z-index: 10;
+  top: 46px;
+  right: 0;
+  width: min(340px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid #e1e4e6;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgba(23, 36, 49, 0.16);
+}
+
+.filterTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+  color: #34465a;
+  font-size: 14px;
+}
+
+.filterPanel fieldset {
+  display: grid;
+  gap: 8px;
+  border: 0;
+}
+
+.filterPanel legend {
+  margin-bottom: 9px;
+  color: #697783;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.filterOption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #67727c;
+  font-size: 11px;
+}
+
+.filterOption input {
+  accent-color: #88cb1b;
+}
+
+.commissionFilter {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #eceef0;
+}
+
+.commissionFilter > div {
+  display: flex;
+  justify-content: space-between;
+  color: #66727d;
+  font-size: 11px;
+}
+
+.commissionFilter strong {
+  color: #47586b;
+}
+
+.commissionFilter label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8b9299;
+  font-size: 9px;
+}
+
+.commissionFilter input {
+  width: 100%;
+  accent-color: #8acb1a;
+}
+
+.filterActions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.filterActions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: #677582;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.filterActions button:last-child {
+  border-radius: 4px;
+  background: var(--lime);
+  color: #26351d;
+}
+
+.resultCount {
+  margin: 0 2px 12px;
+  color: #a0a2a5;
+  font-size: 10px;
+  text-align: right;
+}
+
+.brandGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.emptyState {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #8b959e;
+  text-align: center;
+}
+
+.emptyState strong {
+  color: #41556a;
+  font-size: 15px;
+}
+
+.emptyState span {
+  font-size: 12px;
+}
+
+.emptyState button {
+  margin-top: 7px;
+  padding: 8px 12px;
+  border: 1px solid #dfe4e8;
+  border-radius: 4px;
+  background: white;
+  color: #3f5b75;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 1299px) and (min-width: 700px) {
+  .brandGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 699px) {
+  .catalogPage {
+    padding: 0 12px 28px;
+  }
+
+  .catalogHeading {
+    min-height: 58px;
+    padding-top: 10px;
+  }
+
+  .catalogHeading h2 {
+    font-size: 13px;
+  }
+
+  .searchRow {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .filterButton {
+    min-width: 42px;
+    padding: 0 9px;
+    font-size: 0;
+  }
+
+  .filterButton > span {
+    font-size: 10px;
+  }
+
+  .brandGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .resultCount {
+    margin-bottom: 9px;
+  }
+}

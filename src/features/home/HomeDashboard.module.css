@@ -1,0 +1,306 @@
+.dashboard {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: 23px 10px 56px;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 0.92fr);
+  gap: 16px;
+}
+
+.summaryColumn {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shortcutGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.shortcut {
+  display: flex;
+  min-height: 98px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: white;
+  color: #24374d;
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  transition: border 140ms ease, box-shadow 140ms ease;
+}
+
+.shortcut:hover {
+  border-color: #c7d2dc;
+  box-shadow: 0 5px 16px rgba(26, 42, 59, 0.07);
+}
+
+.shortcut > span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  color: #4e5256;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.commissionPanel {
+  padding: 14px 12px 12px;
+  border: 1px solid #e4e4e4;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.commissionTop {
+  display: flex;
+  justify-content: space-between;
+  color: #929292;
+}
+
+.commissionTop div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.commissionTop span {
+  font-size: 12px;
+}
+
+.commissionTop strong {
+  color: #25282b;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.commissionButton {
+  display: grid;
+  min-height: 38px;
+  place-items: center;
+  margin-top: 10px;
+  border-radius: 4px;
+  background: var(--lime);
+  color: #1a2a16;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.commissionButton:hover {
+  background: #b4ff2e;
+}
+
+.tutorialBanner {
+  position: relative;
+  min-height: 272px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #f7a05f;
+}
+
+.tutorialBanner img {
+  object-fit: cover;
+}
+
+.recommendationsSection,
+.featuredSection {
+  margin-top: 30px;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.sectionHeading h2 {
+  color: #303e4c;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+
+.sectionHeading p {
+  margin-top: 4px;
+  color: #878d93;
+  font-size: 11px;
+}
+
+.seeAll {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 1px;
+  color: #283d54;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.seeAll:hover {
+  color: #669121;
+}
+
+.recommendationGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.noRecommendations {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 18px 16px;
+  border: 1px dashed #d8dee3;
+  border-radius: 5px;
+  background: #f8f9f9;
+  color: #6f7c85;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.featuredSection {
+  padding-bottom: 25px;
+}
+
+.featuredSection .sectionHeading {
+  align-items: center;
+}
+
+.brandCarousel {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 7px;
+}
+
+.featuredBrand,
+.moreBrands {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 162px;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border: 0;
+  border-radius: 5px;
+  background: #e9ecef;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+}
+
+.featuredImage {
+  position: absolute;
+  inset: 0;
+  background-color: #e9ecef;
+  background-position: center;
+  background-size: cover;
+}
+
+.featuredBrand::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.85));
+  content: "";
+}
+
+.featuredDetails {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px;
+}
+
+.featuredDetails strong {
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.featuredDetails small {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 9px;
+}
+
+.moreBrands {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed #cfd4d8;
+  background: #f7f8f8;
+  color: #4c6175;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tutorialBanner {
+    min-height: 235px;
+  }
+
+  .brandCarousel {
+    grid-auto-columns: minmax(150px, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard {
+    padding: 16px 14px 35px;
+  }
+
+  .shortcutGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shortcut {
+    min-height: 76px;
+  }
+
+  .tutorialBanner {
+    min-height: 210px;
+  }
+
+  .recommendationGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendationGrid > article:nth-child(n + 3) {
+    display: none;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+  }
+
+  .sectionHeading p {
+    max-width: 240px;
+    line-height: 1.4;
+  }
+
+  .brandCarousel {
+    grid-auto-columns: 146px;
+  }
+}

@@ -1,0 +1,312 @@
+.overlay {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.68);
+}
+
+.modal {
+  position: relative;
+  width: min(770px, 100%);
+  max-height: min(674px, calc(100vh - 36px));
+  overflow: auto;
+  padding: 13px 13px 30px;
+  border-top: 4px solid #8fef00;
+  border-radius: 5px;
+  background: #fff;
+  color: #333;
+  box-shadow: 0 14px 50px rgba(0, 0, 0, 0.3);
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.header {
+  display: flex;
+  height: 23px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.backButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #656565;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.headerActions span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #1b385e;
+}
+
+.headerActions span:last-child {
+  background: #f3f3f3;
+  color: #777;
+}
+
+.brandLogo {
+  display: block;
+  width: 130px;
+  height: auto;
+  margin-top: 5px;
+}
+
+.heading {
+  margin-top: 18px;
+}
+
+.heading h2 {
+  color: #858589;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.heading p {
+  margin-top: 5px;
+  color: #777;
+  font-size: 9px;
+}
+
+.heading p strong {
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.noticeBar {
+  display: flex;
+  min-height: 41px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 8px 13px;
+  border: 1px solid #ebebeb;
+  border-radius: 4px;
+  background: #f7f7f7;
+  color: #777;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.noticeBar svg {
+  flex: 0 0 auto;
+  color: #eeae3b;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 13px;
+}
+
+.inviteCard {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  border-radius: 5px;
+  background: #151515;
+  color: white;
+}
+
+.inviteImage {
+  position: absolute;
+  inset: 0 0 22%;
+  background-color: #e8e2d8;
+  background-position: center;
+  background-size: cover;
+}
+
+.inviteShade {
+  position: absolute;
+  inset: 48% 0 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.78) 19%, #080808 68%);
+}
+
+.inviteCopy {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 7px 7px;
+}
+
+.brandName {
+  font-size: 16px;
+  line-height: 1.1;
+  text-shadow: 0 1px 5px #000;
+}
+
+.company {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-shadow: 0 1px 5px #000;
+}
+
+.category {
+  margin-top: 7px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 9px;
+}
+
+.invitation {
+  margin-top: 9px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 8px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.descriptionExpanded {
+  display: block;
+  overflow: visible;
+}
+
+.moreButton {
+  padding: 3px 0 6px;
+  border: 0;
+  background: transparent;
+  color: #8ff000;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.applyButton {
+  width: 100%;
+  min-height: 29px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 5px;
+  background: #8fee00;
+  color: #121b0a;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.stores {
+  min-width: 0;
+}
+
+.storesHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 3px 9px 0;
+}
+
+.storesHeading h3 {
+  color: #292929;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.storesHeading span {
+  color: #8a8a8a;
+  font-size: 9px;
+}
+
+.storeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 7px 6px;
+  border: 1px solid #ececec;
+  border-radius: 4px;
+  color: #282828;
+}
+
+.storeCard strong,
+.storeCard a {
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.storeCard a {
+  color: #777;
+  text-decoration: underline;
+}
+
+.storeCommission {
+  display: flex;
+  min-height: 22px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3px;
+  border-radius: 3px;
+  background: #f0f0f0;
+  color: #486282;
+  font-size: 9px;
+}
+
+.storeCommission span {
+  margin-right: 8px;
+  color: #7994ae;
+}
+
+.storeUnavailable {
+  padding: 12px;
+  border: 1px solid #ececec;
+  border-radius: 4px;
+  color: #858585;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 620px) {
+  .overlay {
+    padding: 8px;
+  }
+
+  .modal {
+    max-height: calc(100vh - 16px);
+    padding: 12px 10px 16px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .inviteCard {
+    min-height: 470px;
+  }
+
+  .inviteImage {
+    bottom: 20%;
+  }
+
+}

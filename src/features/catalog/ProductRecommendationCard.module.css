@@ -1,0 +1,101 @@
+.card {
+  min-width: 0;
+  border: 1px solid #e7e9ec;
+  border-radius: 9px;
+  background: #fff;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(31, 46, 62, 0.09);
+}
+
+.openButton {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.productImage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f5f5f2;
+}
+
+.productImage img {
+  object-fit: contain;
+}
+
+.matchBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  margin-top: 2px;
+  color: #517c48;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.productName {
+  color: #27394f;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.brandName {
+  margin-top: -5px;
+  color: #8a929a;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.priceRow strong {
+  color: #222f3c;
+  font-size: 15px;
+}
+
+.priceRow span {
+  color: #658a30;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.reason {
+  min-height: 31px;
+  color: #747c84;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.cardAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid #eef0f2;
+  color: #3e5875;
+  font-size: 11px;
+  font-weight: 700;
+}

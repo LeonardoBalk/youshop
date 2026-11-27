@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { AppShell } from "@/components/shell/AppShell";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "YouShop Creators · Creator Copilot",
+  description: "Protótipo de assistente contextual para creators.",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="pt-BR">
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
+    </html>
+  );
+}
