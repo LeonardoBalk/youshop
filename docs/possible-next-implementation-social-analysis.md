@@ -2,7 +2,7 @@
 
 ## Proposta
 
-Permitir que o creator conecte suas contas sociais e peça ao Creator Copilot uma análise do desempenho dos conteúdos. O assistente poderia resumir padrões observados nas métricas disponíveis e sugerir ajustes para a divulgação de produtos.
+Permitir que o creator conecte suas contas sociais e peça ao Creator Assistant uma análise do desempenho dos conteúdos. O assistente poderia resumir padrões observados nas métricas disponíveis e sugerir ajustes para a divulgação de produtos.
 
 Exemplo: identificar que, no período analisado, vídeos tutoriais tiveram mais salvamentos que vídeos de unboxing e sugerir testar esse formato em uma próxima divulgação.
 
@@ -10,8 +10,8 @@ Exemplo: identificar que, no período analisado, vídeos tutoriais tiveram mais 
 
 1. O creator escolhe uma rede social e autoriza o acesso à conta.
 2. A integração consulta apenas os dados permitidos pela plataforma e pelo creator.
-3. Ferramentas MCP entregam ao Copilot métricas e conteúdos recentes em um formato comum.
-4. O Copilot explica os padrões encontrados, informa o período analisado e sugere ações proporcionais às evidências.
+3. Ferramentas MCP entregam ao Assistant métricas e conteúdos recentes em um formato comum.
+4. O Assistant explica os padrões encontrados, informa o período analisado e sugere ações proporcionais às evidências.
 
 ## Dependências e limites
 

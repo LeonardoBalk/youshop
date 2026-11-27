@@ -19,7 +19,7 @@ O protótipo reproduz a estrutura da Home, da Vitrine de produtos, do modal de d
 - Primeira faixa: quatro atalhos quadrados, bloco de comissão aprovada e banner tutorial à direita.
 - Área de marcas em destaque em carrossel horizontal.
 - O conceito adiciona “Oportunidades para você” entre o resumo e as marcas. Essa seção é nova; não foi observada no portal.
-- O Copilot fica flutuante no canto inferior direito e não ocupa uma nova posição no menu.
+- O Assistant fica flutuante no canto inferior direito e não ocupa uma nova posição no menu.
 
 ## Vitrine
 
@@ -38,7 +38,7 @@ O protótipo reproduz a estrutura da Home, da Vitrine de produtos, do modal de d
 - Corpo em duas colunas: apresentação da marca à esquerda; comissão e lista de produtos à direita.
 - Cada produto pode expandir “Ofertas” e mostrar valor de venda e comissão.
 - No protótipo, o botão de afiliação somente exibe uma confirmação simulada.
-- O Copilot recebe o produto selecionado como contexto e pode explicar ou comparar apenas os dados fictícios disponíveis.
+- O Assistant recebe o produto selecionado como contexto e pode explicar ou comparar apenas os dados fictícios disponíveis.
 
 ## Perfil
 
