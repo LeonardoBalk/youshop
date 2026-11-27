@@ -1,5 +1,5 @@
-import { COPILOT_INSTRUCTIONS } from "@/lib/agent/instructions";
-import type { AgentCatalogProduct, AgentMessage, CopilotAgentRequest, SocialAnalyticsSnapshot } from "@/lib/agent/types";
+import { ASSISTANT_INSTRUCTIONS } from "@/lib/agent/instructions";
+import type { AgentCatalogProduct, AgentMessage, AssistantAgentRequest, SocialAnalyticsSnapshot } from "@/lib/agent/types";
 
 const maxRequestLength = 40_000;
 const maxMessages = 12;
@@ -111,13 +111,13 @@ function sanitizeSocialSnapshot(value: unknown): SocialAnalyticsSnapshot | null 
   };
 }
 
-function parseRequest(value: unknown): CopilotAgentRequest | null {
+function parseRequest(value: unknown): AssistantAgentRequest | null {
   if (!isRecord(value) || typeof value.message !== "string" || !value.message.trim()) return null;
   if (!isRecord(value.profile)) return null;
   const { niche, audience, format, maxPrice, description } = value.profile;
   if ([niche, audience, format, description].some((item) => typeof item !== "string") || typeof maxPrice !== "number") return null;
 
-  const activeProduct = isRecord(value.activeProduct) ? value.activeProduct as CopilotAgentRequest["activeProduct"] : null;
+  const activeProduct = isRecord(value.activeProduct) ? value.activeProduct as AssistantAgentRequest["activeProduct"] : null;
   const catalogProducts = Array.isArray(value.catalogProducts)
     ? value.catalogProducts.slice(0, 100).filter(isRecord).map((product) => ({
         name: typeof product.name === "string" ? product.name.slice(0, 160) : "Produto sem nome",
@@ -136,7 +136,7 @@ function parseRequest(value: unknown): CopilotAgentRequest | null {
   return {
     message: value.message.trim().slice(0, 3000),
     history: parseHistory(value.history),
-    profile: { niche, audience, format, maxPrice, description } as CopilotAgentRequest["profile"],
+    profile: { niche, audience, format, maxPrice, description } as AssistantAgentRequest["profile"],
     activeProduct,
     catalogProducts,
     compatibleProducts,
@@ -195,7 +195,7 @@ export async function POST(request: Request) {
           method: "POST",
           headers: { "x-goog-api-key": geminiKey, "Content-Type": "application/json" },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: COPILOT_INSTRUCTIONS }] },
+            systemInstruction: { parts: [{ text: ASSISTANT_INSTRUCTIONS }] },
             contents: geminiConversation,
             generationConfig: { maxOutputTokens: 900 },
           }),
@@ -225,7 +225,7 @@ export async function POST(request: Request) {
 
   if (groqKey) {
     const groqMessages = [
-      { role: "system", content: COPILOT_INSTRUCTIONS },
+      { role: "system", content: ASSISTANT_INSTRUCTIONS },
       ...input.history.map(({ role, content }) => ({ role, content })),
       { role: "user", content: userPrompt },
     ];

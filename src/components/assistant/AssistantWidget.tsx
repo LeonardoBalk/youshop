@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
@@ -19,13 +19,14 @@ import { findBrandForProduct, getCatalogProducts, getRecommendedProducts } from 
 import { storefrontBrands, type StorefrontBrand } from "@/data/storefront";
 import type { Product } from "@/data/types";
 import { StorefrontDetailsModal } from "@/features/catalog/StorefrontDetailsModal";
-import type { CopilotAgentResponse } from "@/lib/agent/types";
+import type { AssistantAgentResponse } from "@/lib/agent/types";
 import { useAssistant } from "@/components/assistant/AssistantContext";
-import styles from "./CopilotWidget.module.css";
+import styles from "./AssistantWidget.module.css";
 
 type Message = { id: number; role: "assistant" | "creator"; text: string };
 type AssistantReply = { text: string };
-const conversationStorageKey = "creator-copilot-conversation";
+const conversationStorageKey = "creator-assistant-conversation";
+const legacyConversationStorageKey = "creator-copilot-conversation";
 
 const money = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -173,9 +174,9 @@ function createResponse(prompt: string, product: Product | null, preferences: Re
   if (!brand) return { text: `O produto selecionado é ${selected.name}. Confira os detalhes e as condições na oferta antes de decidir.` };
   return { text: `${selected.name} pertence à categoria ${brand.category.toLocaleLowerCase("pt-BR")} e combina com os temas informados no perfil. Confira os detalhes e o preço na oferta antes de decidir.` };
 }
-export function CopilotWidget() {
+export function AssistantWidget() {
   const router = useRouter();
-  const { activeProduct, preferences, socialAnalytics, copilotOpen: open, setCopilotOpen: setOpen } = useAssistant();
+  const { activeProduct, preferences, socialAnalytics, assistantOpen: open, setAssistantOpen: setOpen } = useAssistant();
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [historyReady, setHistoryReady] = useState(false);
@@ -185,8 +186,9 @@ export function CopilotWidget() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(conversationStorageKey);
+      const saved = window.localStorage.getItem(conversationStorageKey) ?? window.localStorage.getItem(legacyConversationStorageKey);
       if (saved) {
+        if (!window.localStorage.getItem(conversationStorageKey)) window.localStorage.setItem(conversationStorageKey, saved);
         const parsed: unknown = JSON.parse(saved);
         if (Array.isArray(parsed)) {
           const restored = parsed.filter((item): item is Message =>
@@ -202,6 +204,7 @@ export function CopilotWidget() {
       }
     } catch {
       window.localStorage.removeItem(conversationStorageKey);
+      window.localStorage.removeItem(legacyConversationStorageKey);
     } finally {
       setHistoryReady(true);
     }
@@ -233,7 +236,7 @@ export function CopilotWidget() {
       category: brand.category,
     }));
     try {
-      const response = await fetch("/api/copilot", {
+      const response = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -249,7 +252,7 @@ export function CopilotWidget() {
           socialAnalytics,
         }),
       });
-      const result = await response.json() as Partial<CopilotAgentResponse> & { error?: string };
+      const result = await response.json() as Partial<AssistantAgentResponse> & { error?: string };
       let text: string;
       if (response.ok && typeof result.text === "string") {
         text = result.text;
@@ -276,11 +279,11 @@ export function CopilotWidget() {
   return (
     <>
       {open && (
-        <section className={styles.panel} aria-label="Creator Copilot" aria-live="polite">
+        <section className={styles.panel} aria-label="Creator Assistant" aria-live="polite">
           <header className={styles.panelHeader}>
-            <div className={styles.botMark}><Image alt="" height={38} src="/creator-copilot-emblem.png" width={38} /></div>
-            <div className={styles.headerText}><strong>Creator Copilot</strong></div>
-            <button className={styles.closeButton} onClick={() => setOpen(false)} type="button" aria-label="Fechar Copilot"><X size={17} /></button>
+            <div className={styles.botMark}><Image alt="" height={38} src="/creator-assistant-emblem.png" width={38} /></div>
+            <div className={styles.headerText}><strong>Creator Assistant</strong></div>
+            <button className={styles.closeButton} onClick={() => setOpen(false)} type="button" aria-label="Fechar assistente"><X size={17} /></button>
           </header>
           <div className={styles.contextBar}>
             <CircleUserRound size={14} />
@@ -290,13 +293,13 @@ export function CopilotWidget() {
           <div className={styles.messageList} ref={scrollRef}>
             {messages.length === 0 && (
               <div className={styles.welcomeMessage}>
-                <div className={styles.messageIcon}><Image alt="" height={26} src="/creator-copilot-emblem.png" width={26} /></div>
+                <div className={styles.messageIcon}><Image alt="" height={26} src="/creator-assistant-emblem.png" width={26} /></div>
                 <div><strong>Oi! Como posso ajudar?</strong><p>Posso explicar uma oferta, comparar produtos ou te guiar no planejamento de uma divulgação.</p></div>
               </div>
             )}
             {messages.map((message) => (
               <div className={`${styles.message} ${message.role === "creator" ? styles.creatorMessage : styles.assistantMessage}`} key={message.id}>
-                {message.role === "assistant" && <div className={styles.messageIcon}><Image alt="" height={26} src="/creator-copilot-emblem.png" width={26} /></div>}
+                {message.role === "assistant" && <div className={styles.messageIcon}><Image alt="" height={26} src="/creator-assistant-emblem.png" width={26} /></div>}
                 {message.role === "assistant" ? (
                   <div className={styles.messageContent}>
                     <div className={styles.messageText}>{formatAssistantText(message.text)}</div>
@@ -335,14 +338,14 @@ export function CopilotWidget() {
               <button disabled={sending} onClick={() => submitPrompt("Guia de divulgação")} type="button">Guia de divulgação <Sparkles size={13} /></button>
             </div>
             <form className={styles.composer} onSubmit={handleSubmit}>
-              <input aria-label="Pergunte ao Copilot" onChange={(event) => setDraft(event.target.value)} placeholder="Pergunte qualquer coisa..." value={draft} />
+              <input aria-label="Pergunte ao assistente" onChange={(event) => setDraft(event.target.value)} placeholder="Pergunte qualquer coisa..." value={draft} />
               <button aria-label="Enviar mensagem" disabled={!draft.trim() || sending} type="submit"><ArrowUp size={17} /></button>
             </form>
           </div>
         </section>
       )}
-      <button className={`${styles.launcher} ${open ? styles.launcherOpen : ""}`} onClick={() => setOpen((current) => !current)} type="button" aria-label={open ? "Recolher Copilot" : "Abrir Creator Copilot"}>
-        {open ? <ChevronDown size={19} /> : <><span className={styles.launcherEmblem}><Image alt="" height={34} src="/creator-copilot-emblem.png" width={34} /></span><span>Creator Copilot</span><MessageCircle className={styles.launcherBubble} size={17} /></>}
+      <button className={`${styles.launcher} ${open ? styles.launcherOpen : ""}`} onClick={() => setOpen((current) => !current)} type="button" aria-label={open ? "Recolher assistente" : "Abrir Creator Assistant"}>
+        {open ? <ChevronDown size={19} /> : <><span className={styles.launcherEmblem}><Image alt="" height={34} src="/creator-assistant-emblem.png" width={34} /></span><span>Creator Assistant</span><MessageCircle className={styles.launcherBubble} size={17} /></>}
       </button>
       {selectedStorefront && <StorefrontDetailsModal brand={selectedStorefront} onClose={() => setSelectedStorefront(null)} />}
     </>

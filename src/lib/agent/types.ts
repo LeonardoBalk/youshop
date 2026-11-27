@@ -47,7 +47,7 @@ export type AgentCatalogProduct = Pick<Product, "name" | "description" | "price"
   category: string;
 };
 
-export type CopilotAgentRequest = {
+export type AssistantAgentRequest = {
   message: string;
   history: AgentMessage[];
   profile: CreatorPreferences;
@@ -57,4 +57,4 @@ export type CopilotAgentRequest = {
   socialAnalytics: SocialAnalyticsSnapshot | null;
 };
 
-export type CopilotAgentResponse = { text: string; mode: "ai" | "demo" };
+export type AssistantAgentResponse = { text: string; mode: "ai" | "demo" };

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -19,7 +19,7 @@ export function BrandDetailsModal({
   onClose: () => void;
 }) {
   const [expanded, setExpanded] = useState<string | null>(null);
-  const { setActiveProduct, setCopilotOpen } = useAssistant();
+  const { setActiveProduct, setAssistantOpen } = useAssistant();
 
   useEffect(() => {
     if (initialProduct) setActiveProduct(initialProduct);
@@ -101,8 +101,8 @@ export function BrandDetailsModal({
                         
                       </div>
                     )}
-                    <button className={styles.productAction} onClick={() => { setActiveProduct(product); onClose(); setCopilotOpen(true); }} type="button">
-                      Perguntar ao Copilot <ArrowUpRight size={14} />
+                    <button className={styles.productAction} onClick={() => { setActiveProduct(product); onClose(); setAssistantOpen(true); }} type="button">
+                      Perguntar ao Assistant <ArrowUpRight size={14} />
                     </button>
                   </article>
                 );

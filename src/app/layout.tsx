@@ -4,7 +4,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "YouShop Creators · Creator Copilot",
+  title: "YouShop Creators · Creator Assistant",
   description: "Protótipo de assistente contextual para creators.",
 };
 

@@ -28,13 +28,13 @@ const shortcuts = [
 ];
 
 export function HomeDashboard() {
-  const { preferences, setActiveProduct, setCopilotOpen } = useAssistant();
+  const { preferences, setActiveProduct, setAssistantOpen } = useAssistant();
   const [selectedStorefront, setSelectedStorefront] = useState<StorefrontBrand | null>(null);
   const recommendations = getRecommendedProducts(preferences).slice(0, 3);
 
   const openProduct = (_brand: Brand, product: Product) => {
     setActiveProduct(product);
-    setCopilotOpen(true);
+    setAssistantOpen(true);
   };
 
   return (

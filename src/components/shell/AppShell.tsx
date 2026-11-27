@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AssistantProvider } from "@/components/assistant/AssistantContext";
-import { CopilotWidget } from "@/components/assistant/CopilotWidget";
+import { AssistantWidget } from "@/components/assistant/AssistantWidget";
 import { Sidebar } from "@/components/shell/Sidebar";
 import { ArrowLeft, CircleHelp, GraduationCap, Moon } from "lucide-react";
 import styles from "./AppShell.module.css";
@@ -54,7 +54,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </header>
           <main className={styles.pageContent}>{children}</main>
         </div>
-        <CopilotWidget />
+        <AssistantWidget />
       </div>
     </AssistantProvider>
   );
